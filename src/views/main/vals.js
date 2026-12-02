@@ -107,7 +107,7 @@ ninety: [
 { day: '90', tag: 'MULTIPLY', c: 'var(--c4ADE80)', ring: 'rgba(74,222,128,0.14)', border: 'rgba(74,222,128,0.4)', d: '.5s', t: 'Raise the team’s output', b: ['Mentor, document and share patterns', 'Propose the next technical bet with a plan', 'Be someone you can hand anything to'] }
 ],
 prime: [
-{ name: 'AI & LLMs', tag: 'MOST IN DEMAND', c: 'var(--cF5C451)', border: 'var(--c3A3115)', bg: 'rgba(245,196,81,0.05)', items: [['LLM APIs (OpenAI · Claude)', 1], ['AI agents (LangChain)', 1], ['Vision models', 0], ['Structured outputs', 0], ['LangChain · Ollama', 0], ['Prompt engineering', 1]] },
+{ name: 'AI & LLMs', tag: 'MOST IN DEMAND', c: 'var(--cF5C451)', border: 'var(--c3A3115)', bg: 'rgba(245,196,81,0.05)', items: [['LLM APIs (OpenAI · Claude)', 1], ['AI agents · tool calling', 1], ['Vision models', 0], ['Structured outputs', 0], ['RAG · Ollama', 0], ['Prompt engineering', 1]] },
 { name: 'Frontend', tag: 'CORE', c: 'var(--cC7C8FF)', border: 'var(--c2E2E4A)', bg: 'rgba(139,140,255,0.05)', items: [['TypeScript', 1], ['React', 1], ['Next.js App Router', 1], ['Tailwind', 1], ['Core Web Vitals', 1], ['Framer Motion', 0]] },
 { name: 'Backend', tag: 'CORE', c: 'var(--c7DD3FC)', border: 'var(--c1E3A4A)', bg: 'rgba(56,189,248,0.05)', items: [['Node.js', 1], ['Express', 1], ['REST APIs', 1], ['Prisma · Zod', 0], ['MySQL · PostgreSQL', 1], ['MongoDB', 0]] },
 { name: 'Cloud & DevOps', tag: 'SHIP IT', c: 'var(--c86EFAC)', border: 'var(--c1F4D33)', bg: 'rgba(74,222,128,0.05)', items: [['AWS (EC2 · S3 · CodeDeploy)', 1], ['Docker · Compose', 1], ['CI/CD pipelines', 0], ['Linux · Nginx', 0], ['Git flow · PR reviews', 1]] },
