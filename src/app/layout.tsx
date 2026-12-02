@@ -9,6 +9,7 @@ import '@/views/main/styles.css'
 import '@/views/projects/styles.css'
 import '@/views/journey/styles.css'
 import '@/views/experience/styles.css'
+import '@/views/training/styles.css'
 
 const geistSans = Geist({ variable: '--font-sans', subsets: ['latin'] })
 const geistMono = Geist_Mono({ variable: '--font-mono', subsets: ['latin'] })

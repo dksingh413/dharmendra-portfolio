@@ -24,7 +24,7 @@ act2: [
 act3: [
 { t: 'First job: AMICI Global Solutions', y: '2016–17', d: 'Owned design and development of EssayCorp and NeedAssignmentHelp.' },
 { t: '8OM Internet', y: '2017–18', d: 'Web developer for client websites.' },
-{ t: 'Primo Group: OOFFRR', y: '2018–19', d: 'Sr. Software Developer: Angular + CodeIgniter, team of 8.' }
+{ t: 'Primo Group: OOFFRR', y: '2018–19', d: 'Software Developer: Angular + CodeIgniter, team of 8.' }
 ],
 team: tc.map((c, i) => ({ c, d: (0.3 + i * 0.12).toFixed(2) + 's' })),
 now: [

@@ -11,7 +11,7 @@ const O = [
 ['HPL', 'HPL Security', 'HPL Additives · 2022–24', '#22D3EE'],
 ['MJ', 'M & J Edtech', 'EdTech · Team Lead', '#A78BFA'],
 ['GQ', 'GuruQ', 'Tutoring marketplace', '#C084FC'],
-['PS', 'Primo Group', 'Sr. Software Developer · 2018–19', '#FACC15'],
+['PS', 'Primo Group', 'Software Developer · 2018–19', '#FACC15'],
 ['GOV', 'Government projects', 'DoT India · TCOE India', 'var(--c4ADE80)'],
 ['AM', 'AMICI Global Solutions', 'EssayCorp · NeedAssignmentHelp · 2016–17', '#FB923C'],
 ['OF', 'OOFFRR', 'Local-deals platform · Primo Group', '#F87171'],
@@ -96,7 +96,7 @@ leadTags: ['Sprint planning', 'Code reviews', 'Mentoring', 'Delegation', 'Archit
 career: [
 { y: 'Feb 2016 – Sep 2017', co: 'AMICI Global Solutions', role: 'Web Developer', city: 'Dwarka, Delhi', dom: 'Ed-services', win: 'Owned design and development of EssayCorp and NeedAssignmentHelp.', col: 'var(--cFBBF77)', ring: 'rgba(251,191,119,0.15)', border: 'var(--c3A2E1E)', mt: '225px', d: '.3s', badge: 'FIRST JOB' , dur: '1 yr 7 mos' },
 { y: 'Sep 2017 – Jan 2018', co: '8OM Internet', role: 'Web Developer', city: 'Kalkaji, Delhi', dom: 'Web agency', win: 'Built and shipped client websites.', col: 'var(--cFDBA74)', ring: 'rgba(253,186,116,0.15)', border: 'var(--c3A2E1E)', mt: '180px', d: '.5s', badge: '' , dur: '4 mos' },
-{ y: 'Jan 2018 – Nov 2019', co: 'Primo Group', role: 'Sr. Software Developer', city: 'Dwarka, Delhi', dom: 'Local commerce', win: 'Built OOFFRR, a local-deals platform, with Angular and CodeIgniter in a team of 8.', col: 'var(--cF5C451)', ring: 'rgba(245,196,81,0.15)', border: 'var(--c3A3115)', mt: '135px', d: '.7s', badge: 'SENIOR' , dur: '1 yr 10 mos' },
+{ y: 'Jan 2018 – Nov 2019', co: 'Primo Group', role: 'Software Developer', city: 'Dwarka, Delhi', dom: 'Local commerce', win: 'Built OOFFRR, a local-deals platform, with Angular and CodeIgniter in a team of 8.', col: 'var(--cF5C451)', ring: 'rgba(245,196,81,0.15)', border: 'var(--c3A3115)', mt: '135px', d: '.7s', badge: '' , dur: '1 yr 10 mos' },
 { y: 'Nov 2019 – 2022', co: 'M & J Edtech', role: 'Senior Full Stack / UI Team Lead', city: 'Faridabad', dom: 'EdTech', win: 'Led 12+ people and delivered GuruQ, a tutoring marketplace, on MERN and AWS.', col: '#8B8CFF', ring: 'rgba(139,140,255,0.16)', border: 'var(--c2E2E4A)', mt: '90px', d: '.9s', badge: 'TEAM LEAD' , dur: '2+ yrs' },
 { y: '2022 – 2024', co: 'HPL Security', role: 'Senior Full Stack Developer', city: 'Faridabad', dom: 'Manufacturing', win: 'Built and launched the HPL Additives platform alone, from requirements to AWS.', col: '#38BDF8', ring: 'rgba(56,189,248,0.15)', border: 'var(--c1E3A4A)', mt: '45px', d: '1.1s', badge: '' , dur: '~2 yrs' },
 { y: 'Oct 2024 – Now', co: 'University Living', role: 'Senior Software Engineer', city: 'Noida', dom: 'PropTech · AI · Global', win: 'Own 5 live platforms, PageSpeed 95+, and a Symfony → Node rewrite. 2 awards in 2025.', col: 'var(--c4ADE80)', ring: 'rgba(74,222,128,0.15)', border: 'var(--c1F4D33)', mt: '0px', d: '1.3s', badge: 'CURRENT' , dur: '2 yrs 1 mo' }
