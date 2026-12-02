@@ -11,7 +11,7 @@ const profile = {
   // e.g. 'https://www.naukri.com/mnjuser/profile?id=...'
   naukri: '',
   // Put the PDF in /public (e.g. /Dharmendra-Kumar-Singh-CV.pdf) and set its path here.
-  cv: '',
+  cv: '/Dharmendra-Kumar-Singh-CV.pdf',
 }
 
 const mailto = `mailto:${profile.email}`
