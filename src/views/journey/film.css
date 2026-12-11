@@ -18,7 +18,10 @@
   /* the camera slowly pushes in, then dives through at the very end */
   transform:scale(calc(1 + var(--p) * .18 + max(0, var(--p) - .86) * 2.2));will-change:transform}
 .pg-journey .jf-art svg{display:block;width:100%;height:100%}
-.pg-journey .jf-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+/* photo scenes: the picture fills the screen edge to edge; only the end-of-scene dive zooms it */
+.pg-journey .jf-photo{position:absolute;left:0;right:0;top:0;bottom:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0%}
+.pg-journey .jf-art:has(.jf-photo){transform-origin:50% 0%;transform:scale(calc(1 + max(0, var(--p) - .86) * 1.6))}
+.pg-journey .jf-stage:has(.jf-photo) .jf-bars{display:none}
 .pg-journey .jf-scene.play .jf-photo{animation:jf-focus 1.2s ease-out both}
 .pg-journey .jf-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(3,3,6,.82) 0%,rgba(3,3,6,.5) 34%,rgba(3,3,6,0) 60%),linear-gradient(0deg,rgba(3,3,6,.55),rgba(3,3,6,0) 30%)}
 .pg-journey .jf-bars{position:absolute;inset:0;pointer-events:none}
@@ -66,7 +69,6 @@
 @keyframes jf-leader-out{to{opacity:0;visibility:hidden}}
 .pg-journey .jf-open-sky{transform:translateY(calc(var(--p) * 160px))}
 .pg-journey .jf-open .jf-art{transform-origin:50% 88%;transform:scale(calc(1 + var(--p) * .9))}
-.pg-journey .jf-open .jf-art:has(.jf-photo){transform-origin:62% 30%;transform:scale(calc(1 + var(--p) * .25))}
 .pg-journey .jf-open .jf-opencopy{transform:translate(-50%,calc(-50% - var(--p) * 120px))}
 .pg-journey .jf-open-walk{animation:jf-walkin 4.5s 4.4s cubic-bezier(.3,.6,.3,1) both}
 @keyframes jf-walkin{from{transform:translateX(-520px);opacity:0}15%{opacity:1}to{transform:none;opacity:1}}
@@ -306,14 +308,14 @@
 .pg-journey .jf-open .jf-art{transform:scale(calc(1 + var(--p) * .9))}
 .pg-journey .jf-memory .jf-art{transform:scale(calc(1.1 - var(--p) * .1))}
 .pg-journey .jf-memory .jf-copy{padding-top:34vh}
-.pg-journey .jf-art:has(.jf-photo){top:72px;transform-origin:60% 22%;transform:scale(calc(1.02 + var(--p) * .08 + max(0, var(--p) - .86) * 1.6))}
-.pg-journey .jf-photo{object-position:62% 18%}
-.pg-journey .jf-memory .jf-photo{object-position:50% 0%}}
+/* the wide picture sits under the nav, anchored to the top so faces never get trimmed */
+.pg-journey .jf-art:has(.jf-photo){top:72px;transform-origin:50% 0%;transform:scale(calc(1 + max(0, var(--p) - .86) * 1.6))}
+/* the first scene starts under the sticky nav, like every scene after it */
+.pg-journey .jf-open{margin-top:-72px}}
 @media (max-width:760px){
-.pg-journey .jf-photo{position:absolute;left:0;right:0;bottom:0;height:74%;object-position:var(--m,74%) 50%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%);mask-image:linear-gradient(180deg,transparent 0,#000 22%)}
-.pg-journey .jf-art:has(.jf-photo){transform-origin:50% 100%;transform:scale(calc(1 + var(--p) * .06 + max(0, var(--p) - .86) * 1.6))}
-.pg-journey .jf-memory .jf-art{background:linear-gradient(180deg,#0D1432 0,#0D1432 62%,#2C1C26 100%)}
-.pg-journey .jf-memory .jf-photo{top:0;height:100%;object-fit:contain;object-position:50% 80%;-webkit-mask-image:none;mask-image:none}
+/* the portrait picture fills the whole phone screen */
+.pg-journey .jf-photo{object-position:50% 100%}
+.pg-journey .jf-art:has(.jf-photo){transform-origin:50% 100%;transform:scale(calc(1 + max(0, var(--p) - .86) * 1.6))}
 .pg-journey .jf-dadi-tree .jf-title{font-size:clamp(22px,6.4vw,30px)}
 .pg-journey .jf-hi{font-size:17px;margin-top:10px}
 .pg-journey .jf-play{left:12px;bottom:calc(92px + env(safe-area-inset-bottom));height:38px;font-size:13px}

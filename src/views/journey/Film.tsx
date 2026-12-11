@@ -231,9 +231,16 @@ function Sparks({ count = 70, link = 120, field = false }: { count?: number; lin
 type Line = { t: ReactNode; big?: boolean; gold?: boolean; at?: number }
 
 /** A painted still for a scene; the camera move and particles sit on top of it. */
-function Photo({ src, m = 74 }: { src: string; m?: number }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img className="jf-photo" src={src} alt="" decoding="async" loading="lazy" style={{ '--m': `${m}%` } as CSSProperties} />
+function Photo({ src }: { src: string }) {
+  // phones get a portrait version of the same scene from /journey/m/
+  const mobile = src.replace('/journey/', '/journey/m/')
+  return (
+    <picture>
+      <source media="(max-width: 760px)" srcSet={mobile} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="jf-photo" src={src} alt="" decoding="async" loading="lazy" />
+    </picture>
+  )
 }
 
 function Scene({ id, len = 2.3, title, lines, art, align = 'left', label, hi }: { id: string; len?: number; tag?: string; title?: ReactNode; lines: Line[]; art: ReactNode; align?: 'left' | 'center'; label: string; hi?: string }) {
@@ -461,7 +468,7 @@ export default function JourneyFilm() {
       <section className="jf-scene jf-open" style={{ height: '200vh' }} aria-label="Opening">
         <div className="jf-stage">
           <div className="jf-art" aria-hidden="true">
-            <Photo src="/journey/open.jpg" m={62} />
+            <Photo src="/journey/open.jpg" />
           </div>
           <div className="jf-beam" aria-hidden="true" />
           <Sparks count={60} field />
@@ -524,7 +531,7 @@ export default function JourneyFilm() {
           </>
         }
         lines={[{ t: 'Papa worked our small field, every season.' }, { t: 'Mummy kept the home running, and all of us together.' }, { t: 'Not much money. A lot of love.', gold: true, big: true }]}
-        art={<Photo src="/journey/parents.jpg" m={66} />}
+        art={<Photo src="/journey/parents.jpg" />}
       />
 
       {/* SCENE 02 · VILLAGE SCHOOL */}
@@ -541,7 +548,7 @@ export default function JourneyFilm() {
           </>
         }
         lines={[{ t: 'A small village school.' }, { t: 'No full set of books. Old clothes.' }, { t: 'I watched others go to good schools.' }, { t: 'Papa taught me every evening.', gold: true }]}
-        art={<Photo src="/journey/s2.jpg" m={86} />}
+        art={<Photo src="/journey/s2.jpg" />}
       />
 
       {/* THE CROWD · the promise to study */}
@@ -562,7 +569,7 @@ export default function JourneyFilm() {
           { t: 'Whatever it takes. Every bit of hard work.' },
           { t: 'But first, I have to study.', gold: true, big: true },
         ]}
-        art={<Photo src="/journey/promise.jpg" m={74} />}
+        art={<Photo src="/journey/promise.jpg" />}
       />
 
       {/* SCENE 03 · MOTIHARI */}
@@ -579,7 +586,7 @@ export default function JourneyFilm() {
           </>
         }
         lines={[{ t: 'Moved in with Bade Papa to study.' }, { t: 'Kidney stone. On exam day.' }, { t: 'Waited a whole year.' }, { t: '12th: passed.', gold: true, big: true }]}
-        art={<Photo src="/journey/s3.jpg" m={74} />}
+        art={<Photo src="/journey/s3.jpg" />}
       />
 
       {/* SCENE 04 · BCA */}
@@ -596,7 +603,7 @@ export default function JourneyFilm() {
           </>
         }
         lines={[{ t: 'Dreamed of an MCA in a big city.' }, { t: 'Home needed me. Mamu paid for BCA.' }, { t: 'Finished it in 2013, one year at a time.', gold: true }, { t: 'SSB merit list: not selected.' }]}
-        art={<Photo src="/journey/s4.jpg" m={80} />}
+        art={<Photo src="/journey/s4.jpg" />}
       />
 
       {/* SCENE 05 · THE DAY DADI SAW ME CRY */}
@@ -614,7 +621,7 @@ export default function JourneyFilm() {
           </>
         }
         lines={[{ t: 'No job. No money. A friend called from Delhi.', at: 0.18 }, { t: 'Dadi made it happen.', gold: true, big: true, at: 0.55 }]}
-        art={<Photo src="/journey/s5.jpg" m={68} />}
+        art={<Photo src="/journey/s5.jpg" />}
       />
 
       {/* DELHI: teaching children to pay the rent and the course */}
@@ -630,7 +637,7 @@ export default function JourneyFilm() {
           </>
         }
         lines={[{ t: 'In Delhi I taught kids at an institute.' }, { t: 'That paid my rent, and the fees for my own training.' }, { t: 'Every class I gave made me stronger.', gold: true, big: true, at: 0.62 }]}
-        art={<Photo src="/journey/tutor.jpg" m={72} />}
+        art={<Photo src="/journey/tutor.jpg" />}
       />
 
       {/* SCENE 06 · DELHI */}
@@ -648,7 +655,7 @@ export default function JourneyFilm() {
           </>
         }
         lines={[{ t: 'Three months on almost nothing.' }, { t: 'A six-month course. A job in three.' }, { t: 'Feb 2016 · AMICI Global Solutions: HIRED.', gold: true, at: 0.72 }]}
-        art={<Photo src="/journey/s6.jpg" m={80} />}
+        art={<Photo src="/journey/s6.jpg" />}
       />
 
       {/* SCENE 07 · LIFE BEGINS */}
@@ -665,7 +672,7 @@ export default function JourneyFilm() {
           </>
         }
         lines={[{ t: 'AMICI · 8OM · Primo Group' }, { t: 'PHP, then Angular, then real products.' }]}
-        art={<Photo src="/journey/s7.jpg" m={70} />}
+        art={<Photo src="/journey/s7.jpg" />}
       />
 
       {/* SCENE 08 · THE LEAD */}
@@ -682,7 +689,7 @@ export default function JourneyFilm() {
           </>
         }
         lines={[{ t: '12+ people, one team.' }]}
-        art={<Photo src="/journey/s8.jpg" m={74} />}
+        art={<Photo src="/journey/s8.jpg" />}
       />
 
       {/* SCENE 09 · TODAY */}
@@ -699,7 +706,7 @@ export default function JourneyFilm() {
           </>
         }
         lines={[{ t: 'Senior Software Engineer, University Living.' }, { t: '5 live platforms. An AI chatbot. 2 awards.' }, { t: 'And the MCA I dreamed of: done, 2022.', gold: true }]}
-        art={<Photo src="/journey/s9.jpg" m={84} />}
+        art={<Photo src="/journey/s9.jpg" />}
       />
 
       {/* HER CLASSROOM */}
@@ -715,7 +722,7 @@ export default function JourneyFilm() {
           </>
         }
         lines={[{ t: 'She is a teacher.' }, { t: 'I love watching her teach children.', gold: true, big: true }]}
-        art={<Photo src="/journey/classroom.jpg" m={82} />}
+        art={<Photo src="/journey/classroom.jpg" />}
       />
 
       {/* THE TREE DADI PLANTED */}
@@ -737,7 +744,7 @@ export default function JourneyFilm() {
           { t: 'Now I know. She wanted to see her dream bloom once more, in my children.' },
           { t: 'The fruit came. She was not here to see it.', gold: true, big: true, at: 0.7 },
         ]}
-        art={<Photo src="/journey/tree.jpg" m={80} />}
+        art={<Photo src="/journey/tree.jpg" />}
       />
 
       {/* SCENE 10 · HOME */}
@@ -755,14 +762,14 @@ export default function JourneyFilm() {
           </>
         }
         lines={[{ t: 'A good home for Mummy and Papa.' }, { t: 'All of us, under one roof.' }, { t: 'And one chair we keep for Dadi.', gold: true, big: true, at: 0.66 }]}
-        art={<Photo src="/journey/s10.jpg" m={72} />}
+        art={<Photo src="/journey/s10.jpg" />}
       />
 
       {/* IN LOVING MEMORY */}
       <section className="jf-scene jf-memory" style={{ height: '220vh' }} aria-label="In loving memory">
         <div className="jf-stage">
           <div className="jf-art" aria-hidden="true">
-            <Photo src="/journey/memory.jpg" m={50} />
+            <Photo src="/journey/memory.jpg" />
           </div>
           <Sparks count={90} link={140} />
           <div className="jf-copy jf-center">
