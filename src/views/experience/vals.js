@@ -56,7 +56,9 @@ live: [
 { t: 'Uninist Blog', h: 'uninist.com/blog', u: 'https://uninist.com/blog' },
 { t: 'ULInfinity', h: 'ulinfinity.com', u: 'https://ulinfinity.com/' },
 { t: 'StudentTenant', h: 'studenttenant.com', u: 'https://www.studenttenant.com/' },
-{ t: 'HPL Additives', h: 'hpladditives.com', u: 'https://hpladditives.com/' }
+{ t: 'HPL Additives', h: 'hpladditives.com', u: 'https://hpladditives.com/' },
+{ t: 'Bihar Rank Predictor', h: 'bihar-rank-predictor.vercel.app', u: 'https://bihar-rank-predictor.vercel.app' },
+{ t: 'Pariksha Saarthi', h: 'pariksha-saarthi.vercel.app', u: 'https://pariksha-saarthi.vercel.app' }
 ]
 };
 }

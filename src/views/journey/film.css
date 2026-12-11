@@ -1,0 +1,162 @@
+/* "My story" as a scroll-driven film. Each .jf-scene gets --p (0 → 1) from Film.tsx while its
+   stage is pinned; every motion below reads it, so scrolling is the camera. */
+.pg-journey .jfilm{position:relative;background:#030306;color:#F4F4F5;--p:0}
+.pg-journey .jf-progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:40;pointer-events:none}
+.pg-journey .jf-progress div{height:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#F59E0B,#F472B6,#A78BFA,#38BDF8,#4ADE80)}
+.pg-journey .jf-grain{position:fixed;inset:-50%;z-index:39;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:jf-grain 1s steps(6) infinite}
+@keyframes jf-grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-2%,4%)}80%{transform:translate(5%,1%)}100%{transform:translate(0,0)}}
+
+/* Scene shell: tall section, pinned full-screen stage */
+.pg-journey .jf-scene{position:relative}
+.pg-journey .jf-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
+  /* fade in from black, fade out into the next scene */
+  opacity:clamp(0, min(calc(var(--p) * 14), calc((1 - var(--p)) * 9)), 1)}
+.pg-journey .jf-open .jf-stage{opacity:clamp(0, calc((1 - var(--p)) * 7), 1)}
+.pg-journey .jf-art{position:absolute;inset:0;transform-origin:50% 78%;
+  /* the camera slowly pushes in, then dives through at the very end */
+  transform:scale(calc(1 + var(--p) * .18 + max(0, var(--p) - .86) * 2.2));will-change:transform}
+.pg-journey .jf-art svg{display:block;width:100%;height:100%}
+.pg-journey .jf-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(3,3,6,.82) 0%,rgba(3,3,6,.5) 34%,rgba(3,3,6,0) 60%),linear-gradient(0deg,rgba(3,3,6,.55),rgba(3,3,6,0) 30%)}
+.pg-journey .jf-bars{position:absolute;inset:0;pointer-events:none}
+.pg-journey .jf-bars::before,.pg-journey .jf-bars::after{content:"";position:absolute;left:0;right:0;height:7vh;background:#000}
+.pg-journey .jf-bars::before{top:0}
+.pg-journey .jf-bars::after{bottom:0}
+
+/* Copy: subtitles that rise and un-blur as the scene plays */
+.pg-journey .jf-copy{position:absolute;z-index:2;display:flex;flex-direction:column;gap:12px;max-width:560px}
+.pg-journey .jf-left{left:clamp(20px,6vw,110px);top:50%;transform:translateY(-42%)}
+.pg-journey .jf-center{left:50%;top:50%;transform:translate(-50%,-50%);align-items:center;text-align:center;max-width:900px;width:calc(100% - 40px)}
+.pg-journey [data-at]{opacity:0;transform:translateY(26px);filter:blur(10px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s}
+.pg-journey [data-at].on{opacity:1;transform:none;filter:none}
+.pg-journey .jf-tag{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:7px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.35);backdrop-filter:blur(6px);font-family:var(--font-mono),monospace;font-size:12px;letter-spacing:.16em;color:#E4E4E7}
+.pg-journey .jf-tag i{width:8px;height:8px;border-radius:50%;background:#EF4444;animation:jf-rec 1.2s steps(1) infinite}
+@keyframes jf-rec{50%{opacity:.2}}
+.pg-journey .jf-title{margin:4px 0 6px;font-size:clamp(36px,5.2vw,76px);line-height:1;letter-spacing:-.04em;font-weight:800;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.pg-journey .jf-line{margin:0;font-size:clamp(17px,1.5vw,22px);line-height:1.45;color:#D4D4D8;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.pg-journey .jf-line.big{font-size:clamp(26px,3vw,44px);font-weight:800;letter-spacing:-.03em;color:#FAFAFA;line-height:1.1}
+.pg-journey .gold{color:#FCD34D !important}
+.pg-journey .violet{color:#A78BFA}
+
+/* Opening titles */
+.pg-journey .jf-opencopy{gap:18px}
+.pg-journey .jf-kicker{font-family:var(--font-mono),monospace;font-size:13px;letter-spacing:.32em;color:#FCD34D}
+.pg-journey .jf-h1{margin:0;display:flex;flex-direction:column;font-size:clamp(48px,8.4vw,128px);line-height:.98;letter-spacing:-.05em;font-weight:800;text-shadow:0 10px 50px rgba(0,0,0,.7)}
+.pg-journey .jf-cue{font-family:var(--font-mono),monospace;font-size:13px;color:#A1A1AA;animation:jf-bob 1.8s ease-in-out infinite}
+@keyframes jf-bob{50%{translate:0 8px}}
+.pg-journey .jf-beam{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 50% 45%,rgba(253,230,138,.13),transparent 70%);animation:jf-flicker 4s infinite}
+@keyframes jf-flicker{0%,100%{opacity:1}47%{opacity:.85}50%{opacity:.6}53%{opacity:.9}}
+/* the camera falls from the sky down into the village */
+.pg-journey .jf-open-sky{transform:translateY(calc(var(--p) * 160px))}
+.pg-journey .jf-open-land{transform:translateY(calc((1 - var(--p)) * 180px));transform-box:view-box}
+.pg-journey .jf-open .jf-art{transform-origin:50% 88%;transform:scale(calc(1 + var(--p) * .9))}
+.pg-journey .jf-open .jf-opencopy{transform:translate(-50%,calc(-50% - var(--p) * 120px))}
+
+/* Ambient life */
+.pg-journey .jf-stars circle{animation:jf-twinkle 3s ease-in-out infinite}
+@keyframes jf-twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+.pg-journey .jf-moon{filter:drop-shadow(0 0 30px rgba(254,243,199,.7))}
+.pg-journey .jf-glow{animation:jf-glow 2.6s ease-in-out infinite}
+@keyframes jf-glow{0%,100%{opacity:.7}50%{opacity:1}}
+.pg-journey .jf-flame{transform-box:fill-box;transform-origin:50% 100%;animation:jf-flame 1.1s ease-in-out infinite}
+@keyframes jf-flame{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.25) skewX(4deg)}}
+.pg-journey .jf-flies circle{animation:jf-fly 5s ease-in-out infinite}
+@keyframes jf-fly{0%,100%{opacity:0;translate:0 0}40%{opacity:1}50%{translate:18px -24px}80%{opacity:.6}}
+
+/* Scene 1: they walk home together, a heart rises */
+.pg-journey .jf-s1 .jf-walk{transform:translateX(calc(var(--p) * 120px - 60px))}
+.pg-journey .jf-s1 .jf-tree{transform:translateX(calc(var(--p) * -90px))}
+.pg-journey .jf-heart{opacity:clamp(0, calc((var(--p) - .45) * 4), 1);transform:translateY(calc((1 - var(--p)) * 60px))}
+
+/* Scene 2: the day turns to evening, the bus to the good school passes */
+.pg-journey .jf-dusk{opacity:clamp(0, calc((var(--p) - .45) * 3), 1)}
+.pg-journey .jf-sun{transform:translateY(calc(var(--p) * 420px))}
+.pg-journey .jf-bus{transform:translateX(calc(1700px - var(--p) * 2600px))}
+.pg-journey .jf-eve-only{opacity:clamp(0, calc((var(--p) - .6) * 4), 1)}
+
+/* Scene 3: calendar pages fly away, the year is lost, then PASSED */
+.pg-journey .jf-cal-a{opacity:clamp(0, calc((.45 - var(--p)) * 6), 1)}
+.pg-journey .jf-cal-b{opacity:clamp(0, calc((var(--p) - .45) * 6), 1)}
+.pg-journey .jf-pages rect{opacity:0;transform-box:fill-box;transform-origin:0 0}
+.pg-journey .jf-s3 .jf-pages rect{animation:jf-page 1.2s ease-in infinite;animation-play-state:paused}
+.pg-journey .jf-s3 .jf-stage{--pages:clamp(0, calc((var(--p) - .3) * 6), 1)}
+.pg-journey .jf-s3 .jf-pages{opacity:calc(var(--pages) * (1 - clamp(0, calc((var(--p) - .5) * 8), 1)))}
+.pg-journey .jf-s3 .jf-pages rect{animation-play-state:running}
+@keyframes jf-page{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(-260px,-120px) rotate(-40deg)}}
+.pg-journey .jf-pass{opacity:clamp(0, calc((var(--p) - .62) * 8), 1);transform-box:fill-box;transform-origin:50% 50%;transform:scale(calc(2.4 - clamp(0, calc((var(--p) - .62) * 8), 1) * 1.4))}
+
+/* Scene 4: lantern-lit study, the degree arrives */
+.pg-journey .jf-ghost{opacity:clamp(.15, calc(.9 - var(--p)), .9)}
+.pg-journey .jf-degree{opacity:clamp(0, calc((var(--p) - .5) * 5), 1);transform:translateY(calc((1 - clamp(0, calc((var(--p) - .5) * 5), 1)) * -80px))}
+
+/* Scene 5: courtyard → station; the train leaves, Dadi waves */
+.pg-journey .jf-part1{opacity:clamp(0, calc((.5 - var(--p)) * 8), 1)}
+.pg-journey .jf-part2{opacity:clamp(0, calc((var(--p) - .46) * 8), 1)}
+.pg-journey .jf-tear{animation:jf-tear 1.6s ease-in infinite}
+@keyframes jf-tear{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(60px)}}
+.pg-journey .jf-train{transform:translateX(calc(max(0, var(--p) - .62) * 3200px))}
+.pg-journey .jf-wave{transform-box:fill-box;transform-origin:50% 0;animation:jf-wave .9s ease-in-out infinite alternate}
+@keyframes jf-wave{from{transform:rotate(-150deg)}to{transform:rotate(-200deg)}}
+.pg-journey .jf-heart2{opacity:clamp(0, calc((var(--p) - .7) * 5), 1);transform:translateY(calc((1 - var(--p)) * 120px))}
+
+/* Scene 6: the city looms; stamps slam down */
+.pg-journey .jf-city{transform:translateY(calc(var(--p) * -60px)) scale(calc(1 + var(--p) * .1));transform-origin:50% 100%;transform-box:view-box}
+.pg-journey .jf-stamp{opacity:0;transform:scale(2.2);transform-box:fill-box;transform-origin:50% 50%;filter:none;transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.pg-journey .jf-stamp.on{opacity:1;transform:none;filter:none}
+.pg-journey .jf-s6 .jf-stage:has(.jf-st3.on) .jf-st1,.pg-journey .jf-s6 .jf-stage:has(.jf-st3.on) .jf-st2{opacity:.25}
+.pg-journey .jf-s6 .jf-stage:has(.jf-st1.on) .jf-art{animation:jf-shake .35s 1}
+@keyframes jf-shake{25%{translate:6px -4px}50%{translate:-6px 3px}75%{translate:3px 2px}}
+
+/* Scene 7 + 8: skills stack up, the team gathers */
+.pg-journey .jf-brick,.pg-journey .jf-mate,.pg-journey .jf-cap{transform-box:fill-box;transform-origin:50% 100%}
+.pg-journey .jf-brick{transform:translateY(-160px)}
+.pg-journey .jf-brick.on{transition:opacity .4s,transform .55s cubic-bezier(.3,1.5,.5,1)}
+
+/* Scene 9: sunrise */
+.pg-journey .jf-rise{transform:translateY(calc((1 - var(--p)) * 360px))}
+
+/* Scene 10: the family gathers; Dadi's star rises over them */
+.pg-journey .jf-family{transform:translateX(calc((1 - clamp(0, calc(var(--p) * 2), 1)) * -200px))}
+.pg-journey .jf-dadistar{opacity:clamp(0, calc((var(--p) - .6) * 4), 1);transform:translateY(calc((1 - var(--p)) * 200px));filter:drop-shadow(0 0 24px rgba(253,230,138,.9))}
+.pg-journey .jf-chair{opacity:clamp(0, calc((var(--p) - .55) * 4), 1)}
+
+/* In loving memory: the two of them fade into the stars */
+.pg-journey .jf-memory .jf-stage{opacity:clamp(0, calc(var(--p) * 10), 1)}
+.pg-journey .jf-memory .jf-art{transform:scale(calc(1.1 - var(--p) * .1))}
+.pg-journey .jf-mem-dadi{opacity:clamp(0, min(calc(var(--p) * 4), calc((1 - var(--p)) * 2)), .9);transform:translateY(calc(var(--p) * -140px));filter:drop-shadow(0 0 30px rgba(253,230,138,.5)) blur(calc(var(--p) * 3px))}
+.pg-journey .jf-forDadi{margin:0;font-size:clamp(56px,10vw,150px);font-weight:800;letter-spacing:-.05em;line-height:1;background:linear-gradient(180deg,#FEF3C7,#F59E0B);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Credits */
+.pg-journey .jf-credits{position:relative;padding:18vh 20px 16vh;background:#030306;display:flex;justify-content:center}
+.pg-journey .jf-roll{display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center;max-width:760px}
+.pg-journey .jf-roll .cr{display:flex;flex-direction:column;gap:6px}
+.pg-journey .jf-roll .cr span{font-family:var(--font-mono),monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#A1A1AA}
+.pg-journey .jf-roll .cr b{font-size:clamp(18px,2vw,24px);font-weight:600;color:#FAFAFA}
+.pg-journey .jf-next{margin:0;font-size:clamp(34px,5vw,64px);line-height:1.05;letter-spacing:-.04em;font-weight:800}
+.pg-journey .jf-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:10px}
+.pg-journey .jf-btn{display:inline-flex;align-items:center;height:50px;padding:0 22px;border-radius:12px;border:1px solid #3F3F46;color:#FAFAFA !important;font-weight:600}
+.pg-journey .jf-btn.primary{background:#FAFAFA;color:#09090B !important;border-color:#FAFAFA}
+
+/* Phones: subtitles on top, the picture below, smaller bars */
+/* Larger screens: frame the characters closer */
+@media (min-width:761px){.pg-journey .jf-art{transform-origin:56% 84%;transform:translateX(8vw) scale(calc(1.16 + var(--p) * .2 + max(0, var(--p) - .86) * 2.2))}
+.pg-journey .jf-open .jf-art{transform:scale(calc(1 + var(--p) * .9))}
+.pg-journey .jf-memory .jf-art{transform:scale(calc(1.1 - var(--p) * .1))}}
+@media (max-width:760px){
+.pg-journey .jf-bars::before,.pg-journey .jf-bars::after{height:4vh}
+.pg-journey .jf-left{left:20px;right:20px;top:calc(4vh + 78px);transform:none;max-width:none;gap:8px}
+.pg-journey .jf-shade{background:linear-gradient(180deg,rgba(3,3,6,.88) 0%,rgba(3,3,6,.6) 42%,rgba(3,3,6,0) 62%)}
+.pg-journey .jf-title{font-size:clamp(30px,9vw,44px)}
+.pg-journey .jf-line{font-size:16px}
+.pg-journey .jf-line.big{font-size:clamp(24px,7.4vw,32px)}
+.pg-journey .jf-tag{font-size:10.5px;letter-spacing:.12em}
+.pg-journey .jf-art{transform-origin:50% 86%}
+}
+
+/* Reduced motion: no pinning or camera moves, every frame shown as a still */
+@media (prefers-reduced-motion:reduce){
+.pg-journey .jf-scene{height:auto !important}
+.pg-journey .jf-stage{position:relative;height:100vh;opacity:1 !important}
+.pg-journey .jf-art,.pg-journey .jf-art *{transform:none !important;animation:none !important}
+.pg-journey [data-at]{opacity:1 !important;transform:none !important;filter:none !important;transition:none}
+.pg-journey .jf-grain,.pg-journey .jf-cue,.pg-journey .jf-tag i,.pg-journey .jf-beam{animation:none}
+}
