@@ -122,12 +122,6 @@
 @media (max-width:1000px){.pg-training .navlinks{display:none}
 .pg-training .h2{font-size:38px}}
 @media (max-width:760px){.pg-training section,.pg-training footer{overflow-x:clip}
-.pg-training .hdrin > a:first-child img{display:none !important}
-.pg-training .hdrin > a:first-child > span{position:relative;display:inline-flex;align-items:center;justify-content:center;width:58px;height:42px;border-radius:14px;font-size:0 !important;border:1.5px solid transparent;background:linear-gradient(var(--c0F0F13),var(--c0F0F13)) padding-box,conic-gradient(from var(--ang,0deg),#A5A6FF 0deg,rgba(165,166,255,.14) 70deg,rgba(165,166,255,.14) 140deg,#F5C451 180deg,rgba(245,196,81,.14) 250deg,rgba(165,166,255,.14) 300deg,#A5A6FF 360deg) border-box;animation:pg-training-lgspin 9s linear infinite;box-shadow:0 6px 22px rgba(139,140,255,.16),inset 0 1px 0 rgba(255,255,255,.06)}
-.pg-training .hdrin > a:first-child > span::before{content:"";width:44px;height:20px;background:url("/brand/dks.svg") center/contain no-repeat}
-.light .pg-training .hdrin > a:first-child > span::before{background:url("/brand/dks-light.svg") center/contain no-repeat}
-.pg-training .hdrin > a:first-child > span > span{display:none !important}
-@keyframes pg-training-lgspin{to{--ang:360deg}}
 @keyframes pg-training-diya{50%{transform:scaleY(1.25) scaleX(.85);opacity:.85}}
 .pg-training section:not(#top):not(.act:first-of-type){content-visibility:auto;contain-intrinsic-size:auto 900px}
 .pg-training .blob,.pg-training .aibg,.pg-training .gridbg{display:none !important}
