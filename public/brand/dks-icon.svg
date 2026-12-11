@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-61 -212 945 945">
+  <title>DKS</title>
+  <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="25" y1="0" x2="798" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#A5A6FF"/></linearGradient><clipPath id="cut"><rect x="0" y="58" width="900" height="400"/></clipPath></defs>
+  <rect x="-61" y="-212" width="945" height="945" rx="210" fill="#0F0F13"/>
+  <g transform="translate(411.5 188.5) scale(.86) translate(-411.5 -188.5)"><g fill="none" stroke="url(#g)" stroke-width="33" stroke-linecap="butt" stroke-linejoin="round">
+    <path d="M372 173 L277.5 70 C260.6 51.6 227.5 31 197.5 31 A156.5 156.5 0 0 0 197.5 344 C237.5 344 257.6 322.1 277.9 300 L370 199.7"/>
+    <path clip-path="url(#cut)" d="M282.4 295.1 L533 22.4"/>
+    <path d="M377 258 L551.5 70 C568.4 51.6 597.5 36.5 627.5 36.5 A155 155 0 0 1 627.5 346.5 C587.5 346.5 559.8 322.1 539.5 300 L447.5 200"/>
+    <path stroke-width="34" stroke-linejoin="miter" d="M141.5 105 H195 A85 85 0 0 1 195 275 H141.5 Z"/>
+    <path stroke-width="34" d="M679 131 C668 108 650 104 628 104 C596 104 572 122 572 148 C572 176 600 184 628 190 C660 197 685 206 685 234 C685 262 660 279 628 279 C602 279 584 268 576 252 L571 241"/>
+  </g>
+  <g fill="url(#g)">
+    <polygon points="430.1,226.3 539.3,345 494.5,345 396.4,238.6"/>
+    <rect x="355" y="58" width="35" height="287"/>
+  </g></g>
+</svg>

@@ -91,7 +91,11 @@ export default function GalleryView() {
     <div className="pg-gallery">
       <header className="gl-top">
         <Link href="/" className="gl-brand">
-          Dharmendra<span>.</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="gl-logo" src="/brand/dks.svg" alt="" width={57} height={26} />
+          <b>
+            Dharmendra<span>.</span>
+          </b>
         </Link>
         <span className="gl-kicker">PRIVATE GALLERY</span>
         <Link href="/" className="gl-home">

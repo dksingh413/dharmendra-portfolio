@@ -124,3 +124,9 @@ img[loading='lazy'] {
 @media (prefers-reduced-motion: reduce) {
   .jg-flame, .jg-err { animation: none; }
 }
+
+/* DKS logo in the header: one image per theme */
+.dks{display:block;height:32px;width:auto}
+.dks-l{display:none}
+.light .dks-d{display:none}
+.light .dks-l{display:block}
