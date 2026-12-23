@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
+import Script from 'next/script'
 import { SITE } from '@/lib/site'
 import { themeInitScript } from '@/lib/theme'
 import './globals.css'
@@ -58,13 +59,25 @@ export const viewport: Viewport = {
   initialScale: 1,
 }
 
+// Google Analytics (same ID as the Framer portfolios)
+const GA_ID = 'G-JMJSDMGGL2'
+const GA_SCRIPT = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","${GA_ID}")`
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {process.env.VERCEL_ENV === 'production' && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+            <Script id="ga" strategy="afterInteractive">{GA_SCRIPT}</Script>
+          </>
+        )}
+      </body>
     </html>
   )
 }
