@@ -27,3 +27,5 @@
 .ia-main{margin-bottom:10px;border:0;background:#8b8bff;color:#0a0a12}
 .ia-close{border:1px solid #2a2a36;background:transparent;color:inherit}
 @media (min-width:640px){.ia-dialog{inset:0;margin:auto;height:fit-content;border-bottom:1px solid #2a2a36;border-radius:24px}}
+.ia-note{margin:0 0 16px;font-size:15px;line-height:1.5;color:#a9a9b8}
+.ia-share{display:inline-block;vertical-align:-5px;color:#a9a9ff}
